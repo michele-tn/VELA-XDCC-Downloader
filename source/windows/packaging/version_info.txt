@@ -1,0 +1,18 @@
+# Version metadata of XDCCDownloader.exe (PyInstaller 6.22 VSVersionInfo format).
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(0, 2, 2, 9), prodvers=(0, 2, 2, 9), mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([
+      StringTable('040904B0', [
+        StringStruct('CompanyName', 'VELA'),
+        StringStruct('FileDescription', 'VELA — XDCC Downloader'),
+        StringStruct('FileVersion', '0.2.2'),
+        StringStruct('InternalName', 'XDCCDownloader'),
+        StringStruct('LegalCopyright', 'Copyright 2026 michele-tn. Apache License 2.0'),
+        StringStruct('OriginalFilename', 'XDCCDownloader.exe'),
+        StringStruct('ProductName', 'VELA — XDCC Downloader'),
+        StringStruct('ProductVersion', '0.2.2')])
+    ]),
+    VarFileInfo([VarStruct('Translation', [0x0409, 1200])])
+  ]
+)

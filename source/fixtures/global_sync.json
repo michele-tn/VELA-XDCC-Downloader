@@ -1,0 +1,740 @@
+{
+  "note": "Global index sync scenarios (M6_DESIGN §3, CONTRACTS §11). The fake HTTP server serves /manifest.json built from input.manifest and /data/<dataset>.json.gz (gzipped datasets). The manifest sha256/size/counts are computed by the test from the served bytes unless overridden: manifest_sha256='wrong' -> wrong hash; full_packs -> declared count; body='corrupt' -> bytes 'not json' with a matching hash. input.installed = dataset applied before the case (installed version and packs). Responses are consumed in order; an unexpected request or an unmet require_headers fails the test. Invented test data, reserved example domains.",
+  "datasets": {
+    "v1_full": {
+      "format": "vela-global-index-data",
+      "schema": 1,
+      "version": 1,
+      "type": "full",
+      "base_version": null,
+      "networks": [
+        {
+          "name": "ExampleNet",
+          "host": "irc.example.net",
+          "port": 6697,
+          "tls": true,
+          "channels": [
+            {
+              "name": "#files",
+              "removed": false
+            },
+            {
+              "name": "#music",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "packs": [
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 1,
+          "name": "Ocean.Documentary.2026.1080p.mkv",
+          "size": 1503238553,
+          "gets": 12,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 2,
+          "name": "Ocean.Documentary.2026.720p.mkv",
+          "size": 734003200,
+          "gets": 8,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#music",
+          "bot": "BotB",
+          "pack": 1,
+          "name": "Live.Concert.2025.FLAC.zip",
+          "size": 54525952,
+          "gets": 5,
+          "last_seen": "2026-12-15T09:00:00Z"
+        }
+      ]
+    },
+    "v2_full": {
+      "format": "vela-global-index-data",
+      "schema": 1,
+      "version": 2,
+      "type": "full",
+      "base_version": null,
+      "networks": [
+        {
+          "name": "ExampleNet",
+          "host": "irc.example.net",
+          "port": 6697,
+          "tls": true,
+          "channels": [
+            {
+              "name": "#files",
+              "removed": false
+            },
+            {
+              "name": "#music",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "packs": [
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 1,
+          "name": "Ocean.Documentary.2026.1080p.mkv",
+          "size": 1503238553,
+          "gets": 12,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 2,
+          "name": "Ocean.Documentary.2026.720p.mkv",
+          "size": 734003200,
+          "gets": 8,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 3,
+          "name": "Mountain.Documentary.2025.1080p.mkv",
+          "size": 2254857830,
+          "gets": 22,
+          "last_seen": "2026-12-15T10:00:00Z"
+        }
+      ]
+    },
+    "v2_delta_base1": {
+      "format": "vela-global-index-data",
+      "schema": 1,
+      "version": 2,
+      "type": "delta",
+      "base_version": 1,
+      "networks": [
+        {
+          "name": "ExampleNet",
+          "host": "irc.example.net",
+          "port": 6697,
+          "tls": true,
+          "channels": [
+            {
+              "name": "#files",
+              "removed": false
+            },
+            {
+              "name": "#music",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "packs": [
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 3,
+          "name": "Mountain.Documentary.2025.1080p.mkv",
+          "size": 2254857830,
+          "gets": 22,
+          "last_seen": "2026-12-15T10:00:00Z"
+        }
+      ],
+      "deletes": [
+        {
+          "network": "ExampleNet",
+          "channel": "#music",
+          "bot": "BotB",
+          "pack": 1
+        }
+      ]
+    },
+    "v3_full": {
+      "format": "vela-global-index-data",
+      "schema": 1,
+      "version": 3,
+      "type": "full",
+      "base_version": null,
+      "networks": [
+        {
+          "name": "ExampleNet",
+          "host": "irc.example.net",
+          "port": 6697,
+          "tls": true,
+          "channels": [
+            {
+              "name": "#files",
+              "removed": false
+            },
+            {
+              "name": "#music",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "name": "OtherNet",
+          "host": "irc.other.example",
+          "port": 6667,
+          "tls": false,
+          "channels": [
+            {
+              "name": "#dl",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "packs": [
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 1,
+          "name": "Ocean.Documentary.2026.1080p.mkv",
+          "size": 1503238553,
+          "gets": 12,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 2,
+          "name": "Ocean.Documentary.2026.720p.mkv",
+          "size": 734003200,
+          "gets": 8,
+          "last_seen": "2026-12-15T09:00:00Z"
+        },
+        {
+          "network": "ExampleNet",
+          "channel": "#files",
+          "bot": "BotA",
+          "pack": 3,
+          "name": "Mountain.Documentary.2025.1080p.mkv",
+          "size": 2254857830,
+          "gets": 22,
+          "last_seen": "2026-12-15T10:00:00Z"
+        },
+        {
+          "network": "OtherNet",
+          "channel": "#dl",
+          "bot": "BotC",
+          "pack": 5,
+          "name": "Astronomy.Lecture.01.720p.mp4",
+          "size": 367001600,
+          "gets": 1,
+          "last_seen": "2026-12-15T11:00:00Z"
+        }
+      ]
+    },
+    "v3_delta_base2": {
+      "format": "vela-global-index-data",
+      "schema": 1,
+      "version": 3,
+      "type": "delta",
+      "base_version": 2,
+      "networks": [
+        {
+          "name": "ExampleNet",
+          "host": "irc.example.net",
+          "port": 6697,
+          "tls": true,
+          "channels": [
+            {
+              "name": "#files",
+              "removed": false
+            },
+            {
+              "name": "#music",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "name": "OtherNet",
+          "host": "irc.other.example",
+          "port": 6667,
+          "tls": false,
+          "channels": [
+            {
+              "name": "#dl",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "packs": [
+        {
+          "network": "OtherNet",
+          "channel": "#dl",
+          "bot": "BotC",
+          "pack": 5,
+          "name": "Astronomy.Lecture.01.720p.mp4",
+          "size": 367001600,
+          "gets": 1,
+          "last_seen": "2026-12-15T11:00:00Z"
+        }
+      ],
+      "deletes": []
+    }
+  },
+  "cases": [
+    {
+      "id": "first_sync_full",
+      "input": {
+        "installed": null,
+        "manifest": {
+          "version": 1,
+          "schema": 1,
+          "full": "v1_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200,
+            "headers": {
+              "ETag": "\"m1\""
+            }
+          },
+          {
+            "expect": "full",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "full"
+        ]
+      },
+      "note": "First sync: full snapshot only (M6_DESIGN §3 points 1-4)."
+    },
+    {
+      "id": "not_modified_304",
+      "input": {
+        "installed": "v1_full",
+        "installed_etag": "\"m1\"",
+        "manifest": {
+          "version": 1,
+          "schema": 1,
+          "full": "v1_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 304,
+            "require_headers": {
+              "If-None-Match": "\"m1\""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest"
+        ]
+      },
+      "note": "Conditional request with the saved ETag; 304 = no download (HTTP conditional requests)."
+    },
+    {
+      "id": "same_version_200",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 1,
+          "schema": 1,
+          "full": "v1_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest"
+        ]
+      },
+      "note": "Server without ETag: same version in the manifest, no download."
+    },
+    {
+      "id": "delta_applied",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": "v2_delta_base1"
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          },
+          {
+            "expect": "delta",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 2,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "delta"
+        ],
+        "has_pack": [
+          {
+            "network": "ExampleNet",
+            "channel": "#files",
+            "bot": "BotA",
+            "pack": 3
+          }
+        ],
+        "lacks_pack": [
+          {
+            "network": "ExampleNet",
+            "channel": "#music",
+            "bot": "BotB",
+            "pack": 1
+          }
+        ]
+      },
+      "note": "Delta based on the installed version: upsert + delete in one transaction."
+    },
+    {
+      "id": "delta_wrong_base_falls_back_to_full",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 3,
+          "schema": 1,
+          "full": "v3_full",
+          "delta": "v3_delta_base2"
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          },
+          {
+            "expect": "full",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 3,
+        "packs": 4,
+        "requests": [
+          "manifest",
+          "full"
+        ],
+        "networks": 2
+      },
+      "note": "Delta based on 2 while 1 is installed: the full snapshot is downloaded, no visible error."
+    },
+    {
+      "id": "hash_mismatch_rolls_back",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200,
+            "manifest_sha256": "wrong"
+          },
+          {
+            "expect": "full",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_RETRYABLE",
+        "error": "IDX-HASH",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "full"
+        ]
+      },
+      "note": "SHA-256 differs from the manifest: nothing applied, previous index untouched."
+    },
+    {
+      "id": "schema_changed",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 2,
+          "full": "v2_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_FINAL",
+        "error": "IDX-SCHEMA",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest"
+        ]
+      },
+      "note": "Unsupported schema: reported, data never guessed."
+    },
+    {
+      "id": "rate_limited_429",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 429,
+            "headers": {
+              "Retry-After": "120"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_RETRYABLE",
+        "error": "IDX-RATE",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest"
+        ],
+        "min_next_check_s": 120
+      },
+      "note": "429 with Retry-After: back-off of at least 120 s, no immediate retry."
+    },
+    {
+      "id": "interrupted_download_resumes_with_range",
+      "input": {
+        "installed": null,
+        "manifest": {
+          "version": 1,
+          "schema": 1,
+          "full": "v1_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          },
+          {
+            "expect": "full",
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "ETag": "\"d1\""
+            },
+            "truncate_after_fraction": 0.5
+          },
+          {
+            "expect": "full",
+            "status": 206,
+            "require_headers": {
+              "Range": "bytes={offset}-",
+              "If-Range": "\"d1\""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "state": "IDLE",
+        "error": null,
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "full",
+          "full"
+        ]
+      },
+      "note": "Connection closed half-way: resumed with Range from the received offset ({offset} = bytes already written)."
+    },
+    {
+      "id": "corrupt_data_keeps_previous_index",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          },
+          {
+            "expect": "full",
+            "status": 200,
+            "body": "corrupt"
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_RETRYABLE",
+        "error": "IDX-FORMAT",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "full"
+        ]
+      },
+      "note": "Non-JSON bytes with a matching hash in the manifest: data error, previous index untouched."
+    },
+    {
+      "id": "count_mismatch",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": null,
+          "full_packs": 5
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 200
+          },
+          {
+            "expect": "full",
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_RETRYABLE",
+        "error": "IDX-FORMAT",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest",
+          "full"
+        ]
+      },
+      "note": "Manifest declares 5 packs, the data has 3: nothing applied."
+    },
+    {
+      "id": "unauthorized_401",
+      "input": {
+        "installed": null,
+        "manifest": {
+          "version": 1,
+          "schema": 1,
+          "full": "v1_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 401
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_FINAL",
+        "error": "IDX-AUTH",
+        "installed_version": null,
+        "packs": 0,
+        "requests": [
+          "manifest"
+        ],
+        "search_outcome": "INDEX_UNAUTHORIZED"
+      },
+      "note": "401: user action required; global search shows INDEX_UNAUTHORIZED."
+    },
+    {
+      "id": "forbidden_403",
+      "input": {
+        "installed": "v1_full",
+        "manifest": {
+          "version": 2,
+          "schema": 1,
+          "full": "v2_full",
+          "delta": null
+        },
+        "responses": [
+          {
+            "expect": "manifest",
+            "status": 403
+          }
+        ]
+      },
+      "expected": {
+        "state": "ERROR_RETRYABLE",
+        "error": "IDX-AUTH",
+        "installed_version": 1,
+        "packs": 3,
+        "requests": [
+          "manifest"
+        ]
+      },
+      "note": "403 is retryable with back-off (CONTRACTS §11)."
+    }
+  ]
+}

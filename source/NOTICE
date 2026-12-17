@@ -1,0 +1,9 @@
+VELA — XDCC Downloader
+Copyright 2026 michele-tn
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product bundles third-party components under their own licenses
+(PySide6/Qt and shiboken6 under LGPL-3.0, AndroidX and Kotlin under
+Apache-2.0, keyring and its dependencies under MIT/BSD-3-Clause, and
+others). The full list with versions and licenses is in THIRD_PARTY.md.

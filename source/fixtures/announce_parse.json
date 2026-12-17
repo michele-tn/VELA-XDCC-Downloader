@@ -1,0 +1,164 @@
+{
+ "area": "announce_parse",
+ "version": 1,
+ "format": "input.line = received line (possibly with mIRC formatting codes). expected = null if the line is not a pack, otherwise {number, gets|null, sizeBytes|null, name}. Sizes use binary multiples.",
+ "cases": [
+  {
+   "id": "iroffer-basic",
+   "input": {
+    "line": "#1   12x [700M] Example.Show.S01E01.720p.mkv"
+   },
+   "expected": {
+    "number": 1,
+    "gets": 12,
+    "sizeBytes": 734003200,
+    "name": "Example.Show.S01E01.720p.mkv"
+   },
+   "note": "Typical pack-list format of iroffer-style bots and variants; text built and anonymised for the test"
+  },
+  {
+   "id": "iroffer-decimal",
+   "input": {
+    "line": "#45  3x [1.4G] Some.Movie.2019.1080p.mkv"
+   },
+   "expected": {
+    "number": 45,
+    "gets": 3,
+    "sizeBytes": 1503238553,
+    "name": "Some.Movie.2019.1080p.mkv"
+   },
+   "note": "Typical pack-list format of iroffer-style bots and variants; text built and anonymised for the test"
+  },
+  {
+   "id": "mirc-colors",
+   "input": {
+    "line": "\u0002#7\u0002 \u000303 2x\u000f [\u000304350K\u000f] notes.txt"
+   },
+   "expected": {
+    "number": 7,
+    "gets": 2,
+    "sizeBytes": 358400,
+    "name": "notes.txt"
+   },
+   "note": "Typical pack-list format of iroffer-style bots and variants; text built and anonymised for the test"
+  },
+  {
+   "id": "spaces-in-name",
+   "input": {
+    "line": "#120  0x [ 15M] Album Name - Track 01.flac"
+   },
+   "expected": {
+    "number": 120,
+    "gets": 0,
+    "sizeBytes": 15728640,
+    "name": "Album Name - Track 01.flac"
+   },
+   "note": "Typical pack-list format of iroffer-style bots and variants; text built and anonymised for the test"
+  },
+  {
+   "id": "separators",
+   "input": {
+    "line": "#3 | 9x | [2.1G] | Documentary.Part.1.mkv"
+   },
+   "expected": {
+    "number": 3,
+    "gets": 9,
+    "sizeBytes": 2254857830,
+    "name": "Documentary.Part.1.mkv"
+   },
+   "note": "Variant with vertical bars as separators; anonymised text"
+  },
+  {
+   "id": "no-gets",
+   "input": {
+    "line": "#88 [512M] archive.part1.rar"
+   },
+   "expected": {
+    "number": 88,
+    "gets": null,
+    "sizeBytes": 536870912,
+    "name": "archive.part1.rar"
+   },
+   "note": "Variant without a download counter; anonymised text"
+  },
+  {
+   "id": "pack-word",
+   "input": {
+    "line": "Pack #9: Readme File.pdf (2M)"
+   },
+   "expected": {
+    "number": 9,
+    "gets": null,
+    "sizeBytes": 2097152,
+    "name": "Readme File.pdf"
+   },
+   "note": "Variant \"Pack #n: name (size)\"; anonymised text"
+  },
+  {
+   "id": "comma-decimal",
+   "input": {
+    "line": "#2 1x [1,5G] big.file.mkv"
+   },
+   "expected": {
+    "number": 2,
+    "gets": 1,
+    "sizeBytes": 1610612736,
+    "name": "big.file.mkv"
+   },
+   "note": "Comma as decimal separator"
+  },
+  {
+   "id": "unit-suffix-b",
+   "input": {
+    "line": "#4 0x [700MB] f.avi"
+   },
+   "expected": {
+    "number": 4,
+    "gets": 0,
+    "sizeBytes": 734003200,
+    "name": "f.avi"
+   },
+   "note": "Typical pack-list format of iroffer-style bots and variants; text built and anonymised for the test"
+  },
+  {
+   "id": "bad-size-kept",
+   "input": {
+    "line": "#5 0x [??] f.avi"
+   },
+   "expected": null,
+   "note": "Unreadable size: line rejected, not guessed"
+  },
+  {
+   "id": "summary-line",
+   "input": {
+    "line": "** 3 packs **  1 of 2 slots open, Record: 1.2MB/s"
+   },
+   "expected": null,
+   "note": "Bot summary line: not a pack"
+  },
+  {
+   "id": "chat-line",
+   "input": {
+    "line": "hi everyone, does anyone have #1?"
+   },
+   "expected": null,
+   "note": "Ordinary chat: ignored"
+  },
+  {
+   "id": "zero-pack",
+   "input": {
+    "line": "#0 1x [1M] x.bin"
+   },
+   "expected": null,
+   "note": "Pack number 0 is invalid"
+  },
+  {
+   "id": "empty-name",
+   "input": {
+    "line": "#6 1x [1M]   "
+   },
+   "expected": null,
+   "note": "Missing name"
+  }
+ ]
+}

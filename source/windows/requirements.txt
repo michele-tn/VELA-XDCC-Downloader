@@ -1,0 +1,11 @@
+# Runtime dependencies, exact versions (verified on PyPI on 2026-12-15).
+# PySide6-Essentials: QtCore/QtGui/QtWidgets (LGPLv3), without the Addons modules.
+PySide6_Essentials==6.12.1
+shiboken6==6.12.1
+# Credentials in the Windows Credential Manager (WinVaultKeyring backend).
+keyring==25.7.0
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+more-itertools==11.2.1
+pywin32-ctypes==0.2.3

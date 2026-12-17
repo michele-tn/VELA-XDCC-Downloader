@@ -1,0 +1,174 @@
+{
+  "note": "Search page of xdcc.eu (GET https://www.xdcc.eu/search.php?searchkey=<query>), structure copied from one live answer on 2026-12-17 (query 'design pattern': table with cells network, channel + irc:// link, bot, slot, gets, size, name with <span> highlights). Bot, file, network and CDN names are fictional or neutral; the page scripts are replaced by inert comments. Sizes: binary multiples (K=1024), truncated like parse_size of pw_search. Ports/TLS from the KNOWN_NETWORKS table (D-052); unknown hosts get 6697/TLS; an explicit port in the link wins.",
+  "query": {
+    "cases": [
+      [
+        "design pattern",
+        "design%20pattern"
+      ],
+      [
+        "  \"matrix\"  reloaded*",
+        "matrix%20reloaded"
+      ],
+      [
+        "dune -part",
+        "dune%20-part"
+      ],
+      [
+        "a",
+        null
+      ],
+      [
+        "--",
+        null
+      ],
+      [
+        "Tom & Jerry",
+        "Tom%20%26%20Jerry"
+      ]
+    ]
+  },
+  "ok": {
+    "body": "<!DOCTYPE HTML><html><head><title>results</title><meta charset=\"utf-8\" /><script>/* analytics snippet of the page: never executed by VELA */ window.ga=function(){};</script><script type=text/javascript>/* advertising loader of the page: never executed */</script></head><body><div class='rescount'>I found 11 results for your search term.</div><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" id=\"table\" class=\"pinakaki \"><thead><tr><th>Network</th><th>Channel</th><th>Bot</th><th>Slot #</th><th>Gets</th><th>Size</th><th>Name</th></tr></thead><tbody><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #1155\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#1155</td><td>0x</td><td>1.8M</td><td>Mastering-<span class=\"hit\">Design</span>-<span class=\"hit\">Pattern</span>s.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #1190\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#1190</td><td>12x</td><td>8.9M</td><td>Tom &amp; Jerry &#8211; <span class=\"hit\">Design</span> <span class=\"hit\">Pattern</span>s.epub</td></tr><tr><td>NetSample</td><td>#THE.SOURCE<br/><a href=\"irc://irc.sample.example/THE.SOURCE\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#THE.SOURCE\" data-p=\"TS-APP|ID|P|49983 xdcc send #85\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>TS-APP|ID|P|49983</td><td>#85</td><td>3x</td><td>248M</td><td>Course.<span class=\"hit\">Design</span>.<span class=\"hit\">Pattern</span>s-GRP.tar</td></tr><tr><td>Abjects</td><td><br/><a href=\"irc://irc.abjects.net/moviegods\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"\" data-p=\"MG-Bot xdcc send #7\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>MG-Bot</td><td>#7</td><td>2x</td><td>1.4G</td><td>Sample.<span class=\"hit\">Pattern</span>.2024.mkv</td></tr><tr><td>NetSample</td><td>#port<br/><a href=\"irc://irc.sample.example:7000/port\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#port\" data-p=\"PortBot xdcc send #3\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>PortBot</td><td>#3</td><td></td><td>700K</td><td>explicit.port.<span class=\"hit\">pattern</span>.zip</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2001\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2001</td><td>0x</td><td>10M</td><td>Pattern-Volume-1.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2002\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2002</td><td>0x</td><td>10M</td><td>Pattern-Volume-2.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2003\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2003</td><td>0x</td><td>10M</td><td>Pattern-Volume-3.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2004\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2004</td><td>0x</td><td>10M</td><td>Pattern-Volume-4.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2005\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2005</td><td>0x</td><td>10M</td><td>Pattern-Volume-5.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://localhost/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #2\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#2</td><td>0x</td><td>1M</td><td>local.host.pattern.pdf</td></tr></tbody></table><div class=\"gb\"><a href=\"http://ads.example\"><img src=\"https://cdn.example/banner.jpg\"/></a></div><script src=\"https://cdn.example/js/magic.min.js\"></script></body></html>",
+    "rows": 11,
+    "invalid": 1,
+    "expected": [
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 1155,
+        "size": 1887436,
+        "name": "Mastering-Design-Patterns.pdf",
+        "gets": 0
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 1190,
+        "size": 9332326,
+        "name": "Tom & Jerry – Design Patterns.epub",
+        "gets": 12
+      },
+      {
+        "network": "NetSample",
+        "host": "irc.sample.example",
+        "port": 6697,
+        "tls": true,
+        "channel": "#THE.SOURCE",
+        "bot": "TS-APP|ID|P|49983",
+        "pack": 85,
+        "size": 260046848,
+        "name": "Course.Design.Patterns-GRP.tar",
+        "gets": 3
+      },
+      {
+        "network": "Abjects",
+        "host": "irc.abjects.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#moviegods",
+        "bot": "MG-Bot",
+        "pack": 7,
+        "size": 1503238553,
+        "name": "Sample.Pattern.2024.mkv",
+        "gets": 2
+      },
+      {
+        "network": "NetSample",
+        "host": "irc.sample.example",
+        "port": 7000,
+        "tls": true,
+        "channel": "#port",
+        "bot": "PortBot",
+        "pack": 3,
+        "size": 716800,
+        "name": "explicit.port.pattern.zip",
+        "gets": null
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 2001,
+        "size": 10485760,
+        "name": "Pattern-Volume-1.pdf",
+        "gets": 0
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 2002,
+        "size": 10485760,
+        "name": "Pattern-Volume-2.pdf",
+        "gets": 0
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 2003,
+        "size": 10485760,
+        "name": "Pattern-Volume-3.pdf",
+        "gets": 0
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 2004,
+        "size": 10485760,
+        "name": "Pattern-Volume-4.pdf",
+        "gets": 0
+      },
+      {
+        "network": "Rizon",
+        "host": "irc.rizon.net",
+        "port": 6697,
+        "tls": true,
+        "channel": "#books",
+        "bot": "BK-Shelf",
+        "pack": 2005,
+        "size": 10485760,
+        "name": "Pattern-Volume-5.pdf",
+        "gets": 0
+      }
+    ]
+  },
+  "malformed": {
+    "body": "<!DOCTYPE HTML><html><head><title>results</title><meta charset=\"utf-8\" /><script>/* analytics snippet of the page: never executed by VELA */ window.ga=function(){};</script><script type=text/javascript>/* advertising loader of the page: never executed */</script></head><body><div class='rescount'>I found 4 results for your search term.</div><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" id=\"table\" class=\"pinakaki \"><thead><tr><th>Network</th><th>Channel</th><th>Bot</th><th>Slot #</th><th>Gets</th><th>Size</th><th>Name</th></tr></thead><tbody><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK-Shelf xdcc send #1155\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK-Shelf</td><td>#1155</td><td>0x</td><td>1.8M</td><td>Mastering-<span class=\"hit\">Design</span>-<span class=\"hit\">Pattern</span>s.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"Bad Bot xdcc send #1\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>Bad Bot</td><td>#1</td><td>0x</td><td>1M</td><td>space.in.bot.pdf</td></tr><tr><td>Rizon</td><td>#books<br/><a href=\"irc://irc.rizon.net/books\" rel=\"nofollow\" title=\"Connect to server and channel\"><img src=\"https://cdn.example/img/connect.png\"></a> <a href=\"#\" title=\"Information\" onclick=\"ibox(this);return false;\" data-s=\"x\" data-c=\"#books\" data-p=\"BK xdcc send #0\"><img src=\"https://cdn.example/img/info.png\"></a></td><td>BK</td><td>#0</td><td>0x</td><td>1M</td><td>zero.slot.pdf</td></tr><tr><td>Rizon</td><td>#books</td><td>no link and too few cells</td></tr></tbody></table><div class=\"gb\"><a href=\"http://ads.example\"><img src=\"https://cdn.example/banner.jpg\"/></a></div><script src=\"https://cdn.example/js/magic.min.js\"></script></body></html>",
+    "rows": 4,
+    "invalid": 3,
+    "valid": 1
+  },
+  "empty": {
+    "body": "<!DOCTYPE HTML><html><head><title>results</title><meta charset=\"utf-8\" /><script>/* analytics snippet of the page: never executed by VELA */ window.ga=function(){};</script><script type=text/javascript>/* advertising loader of the page: never executed */</script></head><body><div class='rescount'>I found 0 results for your search term.</div></body></html>",
+    "rows": 0,
+    "invalid": 0,
+    "recognised": true
+  },
+  "error_page": {
+    "body": "<!DOCTYPE HTML><html><head><title>Service unavailable</title></head><body><h1>Database error</h1><p>Please try again later.</p></body></html>",
+    "recognised": false
+  }
+}

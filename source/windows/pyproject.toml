@@ -1,0 +1,37 @@
+[project]
+name = "vela-xdcc"
+version = "0.2.2"  # same as vela.__version__
+description = "VELA — XDCC Downloader for Windows (lightweight IRC/XDCC client)"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# T20: no debug print in production code.
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "T20", "BLE", "PL"]
+ignore = ["PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLC0415"]
+"tools/**" = ["T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["vela"]
+
+[[tool.mypy.overrides]]
+module = ["keyring.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+qt_api = "pyside6"
+# Own temporary folder (emptied on every run): no leftovers in the system TEMP.
+addopts = "--basetemp=.pytest_tmp -p no:cacheprovider"

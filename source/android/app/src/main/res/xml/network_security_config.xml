@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext HTTP stays forbidden everywhere except the PW Search Engine host, which serves its
+     search interface only over plain HTTP on port 8282 (D-051). IRC and DCC sockets are not HTTP
+     and are not affected by this file. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">www.pw-search-engine.wklm.it</domain>
+    </domain-config>
+</network-security-config>

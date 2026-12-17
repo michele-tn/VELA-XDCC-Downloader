@@ -1,0 +1,1052 @@
+{
+  "note": "Parser of the VELA Global Index v1 format (M6_DESIGN §2). doc = already decoded JSON document (the test may serialise it). Invented data, reserved example domains.",
+  "cases": [
+    {
+      "id": "valid_full",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "Ocean.Documentary.2026.1080p.mkv",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "Ocean.Documentary.2026.720p.mkv",
+              "size": 734003200,
+              "gets": 8,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#music",
+              "bot": "BotB",
+              "pack": 1,
+              "name": "Live.Concert.2025.FLAC.zip",
+              "size": 54525952,
+              "gets": 5,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 3,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 0
+      },
+      "note": "Valid full snapshot (M6_DESIGN §2)."
+    },
+    {
+      "id": "valid_delta",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 2,
+          "type": "delta",
+          "base_version": 1,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 3,
+              "name": "Mountain.Documentary.2025.1080p.mkv",
+              "size": 2254857830,
+              "gets": 22,
+              "last_seen": "2026-12-15T10:00:00Z"
+            }
+          ],
+          "deletes": [
+            {
+              "network": "ExampleNet",
+              "channel": "#music",
+              "bot": "BotB",
+              "pack": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 1,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 1,
+        "skipped": 0,
+        "type": "delta",
+        "base_version": 1
+      },
+      "note": "Delta with deletes."
+    },
+    {
+      "id": "unknown_fields_ignored",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "Ocean.Documentary.2026.1080p.mkv",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z",
+              "codec": "x265"
+            }
+          ],
+          "extra": {
+            "x": 1
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 1,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 0
+      },
+      "note": "Unknown fields ignored."
+    },
+    {
+      "id": "optional_fields_missing",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 4,
+              "name": "No.Size.mkv"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 1,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 0,
+        "first_size": null
+      },
+      "note": "size/gets/last_seen are optional."
+    },
+    {
+      "id": "few_invalid_records_skipped",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "",
+              "size": 1000,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "File.2.mkv",
+              "size": 1001,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 3,
+              "name": "File.3.mkv",
+              "size": 1002,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 4,
+              "name": "File.4.mkv",
+              "size": 1003,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 5,
+              "name": "File.5.mkv",
+              "size": 1004,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 6,
+              "name": "File.6.mkv",
+              "size": 1005,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 7,
+              "name": "File.7.mkv",
+              "size": 1006,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 8,
+              "name": "File.8.mkv",
+              "size": 1007,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 9,
+              "name": "File.9.mkv",
+              "size": 1008,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 10,
+              "name": "File.10.mkv",
+              "size": 1009,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 11,
+              "name": "File.11.mkv",
+              "size": 1010,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 10,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 1
+      },
+      "note": "1 record out of 11 invalid (9%): skipped and counted."
+    },
+    {
+      "id": "too_many_invalid_records",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "",
+              "size": 1000,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "",
+              "size": 1001,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 3,
+              "name": "File.3.mkv",
+              "size": 1002,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 4,
+              "name": "File.4.mkv",
+              "size": 1003,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 5,
+              "name": "File.5.mkv",
+              "size": 1004,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 6,
+              "name": "File.6.mkv",
+              "size": 1005,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 7,
+              "name": "File.7.mkv",
+              "size": 1006,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 8,
+              "name": "File.8.mkv",
+              "size": 1007,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 9,
+              "name": "File.9.mkv",
+              "size": 1008,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 10,
+              "name": "File.10.mkv",
+              "size": 1009,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-FORMAT"
+      },
+      "note": "2 out of 10 (20%) is above the 10% threshold."
+    },
+    {
+      "id": "pack_zero_invalid",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 0,
+              "name": "Ocean.Documentary.2026.1080p.mkv",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "F0.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 3,
+              "name": "F1.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 4,
+              "name": "F2.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 5,
+              "name": "F3.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 6,
+              "name": "F4.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 7,
+              "name": "F5.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 8,
+              "name": "F6.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 9,
+              "name": "F7.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 10,
+              "name": "F8.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 11,
+              "name": "F9.mkv",
+              "size": 1,
+              "gets": 1,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 10,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 1
+      },
+      "note": "Pack number < 1 is invalid."
+    },
+    {
+      "id": "long_strings_truncated",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "packs": 1,
+        "networks": 1,
+        "channels": 2,
+        "deletes": 0,
+        "skipped": 0,
+        "first_name_length": 512
+      },
+      "note": "Strings longer than 512 characters truncated."
+    },
+    {
+      "id": "wrong_format",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "something-else",
+          "schema": 1,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "Ocean.Documentary.2026.1080p.mkv",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "Ocean.Documentary.2026.720p.mkv",
+              "size": 734003200,
+              "gets": 8,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#music",
+              "bot": "BotB",
+              "pack": 1,
+              "name": "Live.Concert.2025.FLAC.zip",
+              "size": 54525952,
+              "gets": 5,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-FORMAT"
+      },
+      "note": "Different format field."
+    },
+    {
+      "id": "schema_2",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 2,
+          "version": 1,
+          "type": "full",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 1,
+              "name": "Ocean.Documentary.2026.1080p.mkv",
+              "size": 1503238553,
+              "gets": 12,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 2,
+              "name": "Ocean.Documentary.2026.720p.mkv",
+              "size": 734003200,
+              "gets": 8,
+              "last_seen": "2026-12-15T09:00:00Z"
+            },
+            {
+              "network": "ExampleNet",
+              "channel": "#music",
+              "bot": "BotB",
+              "pack": 1,
+              "name": "Live.Concert.2025.FLAC.zip",
+              "size": 54525952,
+              "gets": 5,
+              "last_seen": "2026-12-15T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-SCHEMA"
+      },
+      "note": "Unsupported schema."
+    },
+    {
+      "id": "delta_without_base",
+      "input": {
+        "kind": "data",
+        "doc": {
+          "format": "vela-global-index-data",
+          "schema": 1,
+          "version": 2,
+          "type": "delta",
+          "base_version": null,
+          "networks": [
+            {
+              "name": "ExampleNet",
+              "host": "irc.example.net",
+              "port": 6697,
+              "tls": true,
+              "channels": [
+                {
+                  "name": "#files",
+                  "removed": false
+                },
+                {
+                  "name": "#music",
+                  "removed": false
+                }
+              ]
+            }
+          ],
+          "packs": [
+            {
+              "network": "ExampleNet",
+              "channel": "#files",
+              "bot": "BotA",
+              "pack": 3,
+              "name": "Mountain.Documentary.2025.1080p.mkv",
+              "size": 2254857830,
+              "gets": 22,
+              "last_seen": "2026-12-15T10:00:00Z"
+            }
+          ],
+          "deletes": [
+            {
+              "network": "ExampleNet",
+              "channel": "#music",
+              "bot": "BotB",
+              "pack": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-FORMAT"
+      },
+      "note": "A delta must declare base_version."
+    },
+    {
+      "id": "manifest_valid_relative_urls",
+      "input": {
+        "kind": "manifest",
+        "base_url": "https://index.example.org/vela/manifest.json",
+        "doc": {
+          "format": "vela-global-index-manifest",
+          "schema": 1,
+          "publisher": "Example Index",
+          "homepage": "https://index.example.org/",
+          "generated_at": "2026-12-15T10:00:00Z",
+          "version": 42,
+          "full": {
+            "url": "full-42.json.gz",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "size": 10,
+            "packs": 3
+          },
+          "delta": {
+            "url": "/vela/delta-41-42.json.gz",
+            "base_version": 41,
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "size": 5,
+            "upserts": 1,
+            "deletes": 0
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "version": 42,
+        "publisher": "Example Index",
+        "full_url": "https://index.example.org/vela/full-42.json.gz",
+        "delta_url": "https://index.example.org/vela/delta-41-42.json.gz",
+        "delta_base": 41
+      },
+      "note": "Relative URLs resolved against the manifest."
+    },
+    {
+      "id": "manifest_other_host_rejected",
+      "input": {
+        "kind": "manifest",
+        "base_url": "https://index.example.org/manifest.json",
+        "doc": {
+          "format": "vela-global-index-manifest",
+          "schema": 1,
+          "publisher": "X",
+          "version": 1,
+          "full": {
+            "url": "https://evil.example.net/full.json.gz",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "size": 1,
+            "packs": 1
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-URL"
+      },
+      "note": "Data on a different host than the manifest: rejected (anti-SSRF)."
+    },
+    {
+      "id": "manifest_non_http_rejected",
+      "input": {
+        "kind": "manifest",
+        "base_url": "https://index.example.org/manifest.json",
+        "doc": {
+          "format": "vela-global-index-manifest",
+          "schema": 1,
+          "publisher": "X",
+          "version": 1,
+          "full": {
+            "url": "file:///etc/passwd",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "size": 1,
+            "packs": 1
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-URL"
+      },
+      "note": "http/https only."
+    },
+    {
+      "id": "manifest_schema_2",
+      "input": {
+        "kind": "manifest",
+        "base_url": "https://index.example.org/manifest.json",
+        "doc": {
+          "format": "vela-global-index-manifest",
+          "schema": 2,
+          "version": 1
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-SCHEMA"
+      },
+      "note": "Unsupported manifest schema."
+    },
+    {
+      "id": "manifest_wrong_format",
+      "input": {
+        "kind": "manifest",
+        "base_url": "https://index.example.org/manifest.json",
+        "doc": {
+          "format": "x",
+          "schema": 1,
+          "version": 1
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "IDX-FORMAT"
+      },
+      "note": "wrong format."
+    }
+  ]
+}

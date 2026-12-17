@@ -1,0 +1,121 @@
+{
+  "note": "Parsing of the LIST reply (M6_DESIGN §4). input = raw IRC lines in order.",
+  "cases": [
+    {
+      "id": "basic_list",
+      "input": [
+        ":irc.example.net 321 u4817 Channel :Users  Name",
+        ":irc.example.net 322 u4817 #files 42 :[+nt] XDCC files",
+        ":irc.example.net 322 u4817 #music 7 :Music only",
+        ":irc.example.net 323 u4817 :End of /LIST"
+      ],
+      "expected": {
+        "complete": true,
+        "channels": [
+          {
+            "name": "#files",
+            "users": 42,
+            "topic": "[+nt] XDCC files"
+          },
+          {
+            "name": "#music",
+            "users": 7,
+            "topic": "Music only"
+          }
+        ]
+      },
+      "note": "RFC 2812 §5.1 RPL_LISTSTART/RPL_LIST/RPL_LISTEND."
+    },
+    {
+      "id": "no_liststart_empty_topic",
+      "input": [
+        ":irc.example.net 322 u4817 #a 3 :",
+        ":irc.example.net 323 u4817 :End of /LIST"
+      ],
+      "expected": {
+        "complete": true,
+        "channels": [
+          {
+            "name": "#a",
+            "users": 3,
+            "topic": ""
+          }
+        ]
+      },
+      "note": "321 is optional (many servers do not send it); empty topic."
+    },
+    {
+      "id": "private_channel_star",
+      "input": [
+        ":irc.example.net 322 u4817 * 5 :",
+        ":irc.example.net 322 u4817 #ok 2 :t",
+        ":irc.example.net 323 u4817 :End"
+      ],
+      "expected": {
+        "complete": true,
+        "channels": [
+          {
+            "name": "#ok",
+            "users": 2,
+            "topic": "t"
+          }
+        ]
+      },
+      "note": "Private channel shown as '*' (RFC 2812 §3.2.6): ignored."
+    },
+    {
+      "id": "duplicate_keeps_last",
+      "input": [
+        ":s 322 me #x 1 :old",
+        ":s 322 me #X 4 :new",
+        ":s 323 me :End"
+      ],
+      "expected": {
+        "complete": true,
+        "channels": [
+          {
+            "name": "#X",
+            "users": 4,
+            "topic": "new"
+          }
+        ]
+      },
+      "note": "Channel names are case-insensitive: the last one wins."
+    },
+    {
+      "id": "bad_user_count",
+      "input": [
+        ":s 322 me #y abc :t",
+        ":s 323 me :End"
+      ],
+      "expected": {
+        "complete": true,
+        "channels": [
+          {
+            "name": "#y",
+            "users": null,
+            "topic": "t"
+          }
+        ]
+      },
+      "note": "Non-numeric count: users unknown, channel kept."
+    },
+    {
+      "id": "interrupted",
+      "input": [
+        ":s 322 me #z 9 :topic"
+      ],
+      "expected": {
+        "complete": false,
+        "channels": [
+          {
+            "name": "#z",
+            "users": 9,
+            "topic": "topic"
+          }
+        ]
+      },
+      "note": "No 323 (timeout/disconnection): partial result, IRC-LIST."
+    }
+  ]
+}

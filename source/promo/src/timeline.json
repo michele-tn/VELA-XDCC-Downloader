@@ -1,0 +1,25 @@
+{
+  "$comment": "Single source of timings for scenes (Remotion) and audio (tools/make_audio.py). 120 BPM: 1 bar = 2 s = 60 frames.",
+  "fps": 30,
+  "bpm": 120,
+  "durationInFrames": 1020,
+  "scenes": [
+    { "id": "intro",     "from": 0,   "duration": 120, "drop": false },
+    { "id": "tagline",   "from": 120, "duration": 120, "drop": true },
+    { "id": "search",    "from": 240, "duration": 120, "drop": true },
+    { "id": "download",  "from": 360, "duration": 120, "drop": true },
+    { "id": "security",  "from": 480, "duration": 120, "drop": true },
+    { "id": "panel",     "from": 600, "duration": 120, "drop": false },
+    { "id": "platforms", "from": 720, "duration": 120, "drop": true },
+    { "id": "outro",     "from": 840, "duration": 180, "drop": true }
+  ],
+  "risers": [
+    { "from": 60, "to": 120 },
+    { "from": 690, "to": 720 }
+  ],
+  "glitches": [8, 22, 37, 52, 128, 248, 368, 488, 606, 728, 848],
+  "typing": [
+    { "from": 150, "to": 200 },
+    { "from": 262, "to": 300 }
+  ]
+}

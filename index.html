@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VELA — XDCC Downloader · User guide</title>
+<meta name="description" content="VELA is a lightweight IRC client specialised in XDCC/DCC downloads for Android and Windows. No ads, no trackers. User guide, downloads and SHA3-256 checksums.">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <a class="brand" href="#top" aria-label="VELA, back to top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="sr" x1="0" x2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#a21caf"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#1c1917"/><path d="M31 10 L31 44 L14 44 Z" fill="url(#sl)"/><path d="M34 14 L34 44 L50 44 Z" fill="url(#sr)"/><path d="M12 48 H52 L47 54 H17 Z" fill="#f5f5f4"/></svg>
+    <span>VELA</span>
+  </a>
+  <ul>
+    <li><a class="link" href="#features">Features</a></li>
+    <li><a class="link" href="#start">Quick start</a></li>
+    <li><a class="link" href="#modes">Search modes</a></li>
+    <li><a class="link" href="#security">Security</a></li>
+    <li><a class="link" href="#playground">Playground</a></li>
+    <li><a class="link" href="#reference">Reference</a></li>
+    <li><a class="link" href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn small primary cta magnetic" href="#download">Download</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="halftone" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">IRC · XDCC · DCC — Android &amp; Windows</span>
+        <h1><span id="typed" aria-hidden="true"></span><span class="type-cursor" aria-hidden="true"></span><span class="sr">Find the file. VELA does the rest.</span></h1>
+        <p class="lede">A lightweight IRC client built for one job: <b>search → results → download</b> the files you are entitled to, from servers and channels <i>you</i> choose. Every IRC command is shown and explained as it happens.</p>
+        <div class="hero-actions">
+          <a class="btn orange magnetic" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download v0.2.2</a>
+          <a class="btn magnetic" href="#start">Get started in 6 steps</a>
+        </div>
+        <div class="hero-badges">
+          <span class="chip ok">● No ads</span><span class="chip ok">● No trackers</span><span class="chip">Apache-2.0</span><span class="chip">English · Italiano · Deutsch</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-stack" id="heroStack">
+          <img class="shot desk" src="media/shots/win_search_light.png" alt="" width="1366" height="860">
+          <img class="shot phone" src="media/shots/and_search_light.png" alt="" width="1080" height="2400">
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal" role="list">
+      <div class="stat" role="listitem"><b data-count="2">2</b><span>Platforms</span></div>
+      <div class="stat" role="listitem"><b>0</b><span>Ads</span></div>
+      <div class="stat" role="listitem"><b>0</b><span>Trackers</span></div>
+      <div class="stat" role="listitem"><b data-count="14">14</b><span>IRC lessons</span></div>
+      <div class="stat" role="listitem"><b data-count="50">50</b><span>Explained errors</span></div>
+      <div class="stat" role="listitem"><b data-count="3">3</b><span>Search scopes</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll<i></i></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee">
+    <span><b>NICK</b> u4817</span><span><b>USER</b> vela 0 * :VELA</span><span><b>MODE</b> +i</span><span><b>LIST</b></span><span><b>JOIN</b> #channel</span><span><b>PRIVMSG</b> Bot :xdcc send #12</span><span><b>DCC SEND</b> file 3405803786 5000 734003200</span><span><b>DCC RESUME</b> file 5000 4390912</span><span><b>DCC ACCEPT</b></span><span><b>PING</b> / <b>PONG</b></span><span><b>NOTICE</b></span><span><b>CTCP VERSION</b></span>
+  </div>
+</div>
+
+<main id="main">
+
+<section id="showcase">
+  <div class="wrap">
+    <span class="eyebrow reveal">The app</span>
+    <h2 class="reveal">Same flow. <span class="grad-text">Two platforms.</span></h2>
+    <p class="lede reveal">Search, Results, Downloads and More, on a phone and on the desktop. Native Kotlin + Jetpack Compose on Android, Python + Qt on Windows — no web views, no Electron.</p>
+    <div class="showcase-bar reveal">
+      <div class="tabs" role="tablist" aria-label="Platform" id="platformTabs">
+        <span class="pill" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" aria-controls="stage" id="tab-android" data-platform="android">Android</button>
+        <button role="tab" aria-selected="false" aria-controls="stage" id="tab-windows" data-platform="windows">Windows</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="darkToggle" aria-label="Show dark theme screenshots">Dark theme</label>
+    </div>
+    <div class="stage reveal" id="stage" role="tabpanel" aria-labelledby="tab-android" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="spot" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">30-second tour</span>
+    <h2 class="reveal">Watch VELA in motion.</h2>
+    <div class="showcase-bar reveal">
+      <div class="tabs" role="tablist" aria-label="Video format" id="videoTabs">
+        <span class="pill" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-video="h">Landscape 16:9</button>
+        <button role="tab" aria-selected="false" data-video="v">Vertical 9:16</button>
+      </div>
+    </div>
+    <div class="video-wrap reveal">
+      <video id="spotVideo" class="h" controls preload="metadata" playsinline poster="media/spot-poster.jpg" width="1920" height="1080">
+        <source src="media/vela-spot-1920x1080.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Features</span>
+    <h2 class="reveal">Everything for the download.<br><span class="muted">Nothing you did not ask for.</span></h2>
+    <div class="bento">
+      <article class="card span-4 reveal glow"><i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+        <h3>Search as you type, in a local index</h3>
+        <p>Bot announcements in your channels, packlists from URLs and imported files feed a local SQLite full-text index. Words, <code>"exact phrases"</code>, <code>-exclusions</code> and <code>prefix*</code> — measured under 300 ms on millions of records.</p>
+        <div class="mini-term" aria-hidden="true"><span class="d">query</span>  <span class="o">ocean 1080p -cam</span>
+<span class="g">✓</span> Ocean.Documentary.2026.1080p.mkv   <span class="d">1.4 GB · #files · Bot</span>
+<span class="g">✓</span> Ocean.Life.S01E02.1080p.mkv        <span class="d">2.1 GB · #series · Bot</span></div>
+      </article>
+      <article class="card span-2 reveal glow" style="--d:.06s"><i class="cross c1"></i><i class="cross c4"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v7l-4-2v-5z"/></svg></div>
+        <h3>Collapsible filters</h3>
+        <p>A compact bar with chips; type, size, quality and sort in a sheet with a live “Show N results” preview.</p>
+      </article>
+      <article class="card span-2 reveal glow dark" style="--d:.1s"><i class="cross c2"></i><i class="cross c3"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></div>
+        <h3>Pause. Resume. Verify.</h3>
+        <p>DCC RESUME continues from the exact byte. Files are written as <code>.part</code> in a private area and published only after the size check.</p>
+        <div class="bars" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.15s"></i></div>
+      </article>
+      <article class="card span-4 reveal glow" style="--d:.14s"><i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></div>
+        <h3>A command panel that teaches IRC</h3>
+        <p>Every command VELA sends or receives appears next to the app: raw line, breakdown and a plain-language explanation. Fourteen lessons cover NICK/USER, JOIN, PRIVMSG, NOTICE, CTCP, DCC SEND, DCC RESUME/ACCEPT, PING/PONG and the security cases. Passwords are always masked.</p>
+        <div class="mini-term" aria-hidden="true"><span class="d">→</span> <span class="o">PRIVMSG</span> Bot :xdcc send #12      <span class="d">ask the bot for pack 12</span>
+<span class="d">←</span> <span class="o">NOTICE</span> Bot :queued, position 2    <span class="d">the bot put you in line</span>
+<span class="d">←</span> <span class="r">DCC SEND</span> file 3232235777 …       <span class="r">blocked: 192.168.1.1 is private</span></div>
+      </article>
+      <article class="card span-3 reveal glow" style="--d:.06s"><i class="cross c1"></i><i class="cross c4"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+        <h3>Two search modes, three scopes</h3>
+        <p><b>My sources</b> is the default: every channel VELA joins becomes a source automatically. The optional <b>Global index</b> asks PW Search Engine live (and xdcc.eu, if you turn it on) and searches a single channel, a whole network or many networks at once (GlobalNet).</p>
+      </article>
+      <article class="card span-3 reveal glow" style="--d:.1s"><i class="cross c2"></i><i class="cross c3"></i>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></svg></div>
+        <h3>Secure by default</h3>
+        <p>DCC offers from private, loopback, link-local, multicast and reserved addresses are blocked, even after DNS resolution. Random nick, <code>MODE +i</code>, minimal CTCP replies. Downloaded files are never opened automatically.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="background:var(--surface-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Quick start</span>
+    <h2 class="reveal">From zero to your first file<br><span class="grad-text">in six steps.</span></h2>
+    <div class="story">
+      <div class="steps" id="steps">
+        <div class="step" data-shot="0"><span class="num">STEP 01</span><h3>Install</h3>
+          <p><b>Windows:</b> unzip the package anywhere and run <code>XDCCDownloader.exe</code>. No installer, no admin rights. <b>Android 10+:</b> open the APK and allow “Install unknown apps” for your file manager or browser once.</p>
+          <img class="inline-shot" src="media/shots/win_search_light.png" alt="VELA on Windows, Search page" loading="lazy"></div>
+        <div class="step" data-shot="1"><span class="num">STEP 02</span><h3>Add a server you trust</h3>
+          <p>More → Servers → <b>Add server</b>: host, port, TLS (on by default) and the channels to join. VELA ships with <b>no</b> preloaded servers, channels or bots. Passwords go to the system keystore, never in plain text.</p></div>
+        <div class="step" data-shot="2"><span class="num">STEP 03</span><h3>Connect — the channel list fills itself</h3>
+          <p>After registration VELA sends <code>LIST</code> (at most once a day per network, you can turn it off) and fills the <b>Channel directory</b>: users, topic, favourites and exclusions.</p>
+          <img class="inline-shot" src="media/shots/win_directory_dark.png" alt="Channel directory loaded with LIST" loading="lazy"></div>
+        <div class="step" data-shot="3"><span class="num">STEP 04</span><h3>Choose where to search</h3>
+          <p>Channels you join are added to <b>My sources</b> automatically and their bot announcements are indexed; you can also add a packlist URL or a file in More → Search sources. Want more coverage? Switch to <b>Global index</b>: your words are sent to PW Search Engine and its results appear next to yours. For international networks such as Rizon or Abjects, turn on <b>xdcc.eu</b> in Settings → Search (off by default, separate consent). A line under the search field shows what each service is doing; Stop and Retry are always at hand.</p></div>
+        <div class="step" data-shot="4"><span class="num">STEP 05</span><h3>Search and tap Download</h3>
+          <p>Results update as you type. Each card shows bot, pack, size, channel and where it comes from. Download connects, joins and sends <code>xdcc send #n</code> for you.</p>
+          <img class="inline-shot" src="media/shots/win_search_global_light.png" alt="Global index search for design pattern: status line for PW Search Engine and xdcc.eu, results with the via xdcc.eu badge" loading="lazy"></div>
+        <div class="step" data-shot="5"><span class="num">STEP 06</span><h3>Pause, resume, verify</h3>
+          <p>Downloads shows speed, ETA and state. Pause and resume continue from the exact byte; SHA-256 is one click away. Offers you did not ask for wait for your decision.</p></div>
+      </div>
+      <div class="story-device" aria-hidden="true">
+        <div class="device" id="device">
+          <img class="layer on" src="media/shots/win_search_light.png" alt="">
+          <img class="layer" src="media/shots/win_search_dark.png" alt="">
+          <img class="layer" src="media/shots/win_directory_dark.png" alt="">
+          <img class="layer" src="media/shots/win_settings_light.png" alt="">
+          <img class="layer" src="media/shots/win_search_global_light.png" alt="">
+          <img class="layer" src="media/shots/win_downloads_light.png" alt="">
+          <div class="device-caption" id="deviceCaption">$ unzip VELA-windows-x64.zip && XDCCDownloader.exe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <span class="eyebrow reveal">Search modes</span>
+    <h2 class="reveal">Start simple. <span class="grad-text">Go global</span> when you want.</h2>
+    <p class="lede reveal">The default mode is applied automatically — nothing to configure. The global mode is opt-in, asks for your explicit consent and can be disabled (and its index deleted) at any time.</p>
+    <div class="compare">
+      <article class="card reveal glow"><i class="cross c1"></i><i class="cross c4"></i>
+        <h3><span class="chip acc">Default</span> My sources</h3>
+        <ul>
+          <li>Only the channels, packlists and files you add.</li>
+          <li>No external service, no sync, works offline on the last data.</li>
+          <li>The classic XDCC flow: connect, list channels, search, download.</li>
+        </ul>
+      </article>
+      <article class="card reveal glow" style="--d:.08s"><i class="cross c2"></i><i class="cross c3"></i>
+        <h3><span class="chip">Opt-in</span> Global index</h3>
+        <ul>
+          <li>Many channels and networks at once: one channel, one network or every network you know.</li>
+          <li><b>Live search on PW Search Engine</b> (third-party service): only the longest word of your query leaves the device, only in this mode, at most once per pause in typing. Results are saved locally and filtered with every word, scope and filter. Can be turned off in Settings → Search.</li>
+          <li><b>Live search on xdcc.eu</b> (third-party service, <b>off by default</b>): after a separate consent your whole query is sent, at most one request every 2 seconds; if the site asks to wait, VELA waits and never retries on its own. Results get their own “via xdcc.eu” badge and source, which you can delete.</li>
+          <li>Also fed by <b>endpoints you add</b>, <b>snapshots you import</b> and your own sources.</li>
+          <li>Conditional requests (ETag / If-Modified-Since), Retry-After, back-off with jitter, SHA-256 check, atomic apply with rollback, monthly data limit.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="card reveal scope-demo">
+      <h3>Try the scopes</h3>
+      <p class="muted">Pick a scope and see which channels a global search covers. Excluded items (struck through) are always left out.</p>
+      <div class="scope-buttons" role="group" aria-label="Search scope" id="scopeButtons">
+        <button aria-pressed="false" data-scope="single">Single channel</button>
+        <button aria-pressed="false" data-scope="global">Global</button>
+        <button aria-pressed="true" data-scope="net">GlobalNet</button>
+      </div>
+      <div class="net-map" id="netMap"></div>
+      <div class="scope-count" id="scopeCount" aria-live="polite"></div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <h3>Publish an index: the open “VELA Global Index” v1 format</h3>
+      <p class="muted">A manifest points to a full snapshot and, optionally, a delta. Data URLs must stay on the manifest's host; size and SHA-256 are verified before anything is applied.</p>
+      <pre class="code" id="manifestCode"><button class="copy" data-copy="manifestCode">Copy</button>{
+  <span class="k">"format"</span>: <span class="s">"vela-global-index-manifest"</span>, <span class="k">"schema"</span>: <span class="n">1</span>,
+  <span class="k">"publisher"</span>: <span class="s">"Example Index"</span>, <span class="k">"homepage"</span>: <span class="s">"https://index.example.org/"</span>,
+  <span class="k">"version"</span>: <span class="n">42</span>, <span class="k">"generated_at"</span>: <span class="s">"2026-12-15T10:00:00Z"</span>,
+  <span class="k">"full"</span>:  { <span class="k">"url"</span>: <span class="s">"full-42.json.gz"</span>, <span class="k">"sha256"</span>: <span class="s">"…64 hex…"</span>, <span class="k">"size"</span>: <span class="n">123456</span>, <span class="k">"packs"</span>: <span class="n">3000</span> },
+  <span class="k">"delta"</span>: { <span class="k">"url"</span>: <span class="s">"delta-41-42.json.gz"</span>, <span class="k">"base_version"</span>: <span class="n">41</span>, <span class="k">"sha256"</span>: <span class="s">"…"</span>, <span class="k">"size"</span>: <span class="n">2345</span> }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="security" style="background:#1c1917;color:#fafaf9">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:#fdba74">Security</span>
+    <h2 class="reveal">Safe defaults you can read.</h2>
+    <p class="lede reveal" style="color:#d6d3d1">A DCC offer contains an IP address as a 32-bit number. A malicious bot can point it at your router or another device on your network. VELA decodes it, resolves host names, and blocks local and reserved ranges unless you explicitly allow them.</p>
+    <div class="tools" style="margin-top:36px">
+      <article class="card tool dark reveal"><i class="cross c1"></i><i class="cross c4"></i>
+        <h3>DCC address checker</h3>
+        <p>Type an IPv4 address, or the number from a <code>DCC SEND</code> line.</p>
+        <label class="sr" for="ipIn">Address or DCC number</label>
+        <input class="field" id="ipIn" value="3232235777" autocomplete="off" spellcheck="false" style="background:#0c0a09;color:#fafaf9;border-color:#44403c">
+        <div class="examples"><button data-ip="3405803786">3405803786</button><button data-ip="192.168.1.1">192.168.1.1</button><button data-ip="127.0.0.1">127.0.0.1</button><button data-ip="169.254.10.2">169.254.10.2</button><button data-ip="224.0.0.5">224.0.0.5</button><button data-ip="100.64.1.1">100.64.1.1</button><button data-ip="8.8.8.8">8.8.8.8</button></div>
+        <div class="verdict" id="ipVerdict" aria-live="polite"></div>
+        <div class="explain" id="ipExplain" style="background:#0c0a09;color:#d6d3d1"></div>
+      </article>
+      <article class="card dark reveal" style="--d:.08s"><i class="cross c2"></i><i class="cross c3"></i>
+        <h3>What VELA does for you</h3>
+        <ul style="color:#d6d3d1;margin:14px 0 0;padding-left:20px">
+          <li>Unrequested offers are <b>never</b> auto-accepted: they wait in “Unexpected offers”.</li>
+          <li>DCC RESUME accepted only for your own pending downloads; rejected resumes never truncate the <code>.part</code>.</li>
+          <li>Random nick, <code>MODE +i</code>, minimal CTCP VERSION reply; WHOIS and CTCP explained in the panel.</li>
+          <li>Archives (ZIP/RAR/TAR): only audio/video extracted, with zip-slip, zip-bomb and symlink defences.</li>
+          <li>Credentials in Android Keystore / Windows Credential Manager; masked in logs and panel.</li>
+          <li>Network only to hosts you chose. <b>No ads. No telemetry. No crash reporting.</b></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="playground">
+  <div class="wrap">
+    <span class="eyebrow reveal">Playground</span>
+    <h2 class="reveal">Learn IRC by <span class="grad-text">poking at it.</span></h2>
+    <p class="lede reveal">The same ideas as the in-app command panel, running entirely in your browser.</p>
+    <div class="tools">
+      <article class="card tool reveal glow"><i class="cross c1"></i><i class="cross c4"></i>
+        <h3>Raw line explainer</h3>
+        <p class="muted">Paste a line as it travels on the wire (RFC 1459/2812, CTCP, DCC).</p>
+        <label class="sr" for="lineIn">IRC line</label>
+        <input class="field" id="lineIn" autocomplete="off" spellcheck="false" value=':Bot!bot@203.0.113.10 PRIVMSG u4817 :&#1;DCC SEND "Ocean.Documentary.mkv" 3405803786 5000 1503238553&#1;'>
+        <div class="examples" id="lineExamples"></div>
+        <div class="parts" id="lineParts"></div>
+        <div class="explain" id="lineExplain" aria-live="polite"></div>
+      </article>
+      <article class="card tool reveal glow" style="--d:.06s"><i class="cross c2"></i><i class="cross c3"></i>
+        <h3>Search syntax</h3>
+        <p class="muted">How VELA reads what you type in the search field.</p>
+        <label class="sr" for="queryIn">Search query</label>
+        <input class="field" id="queryIn" value='ocean "1080p" -cam doc*' autocomplete="off" spellcheck="false">
+        <div class="parts" id="queryParts"></div>
+        <div class="explain" id="queryExplain" aria-live="polite"></div>
+      </article>
+      <article class="card tool span-6 reveal glow" style="grid-column:1/-1"><i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+        <h3>The download state machine</h3>
+        <p class="muted">One engine owns every state change. Click an event to move the download, or click a state to jump there.</p>
+        <svg class="sm" id="sm" viewBox="0 0 1100 360" role="img" aria-label="Download states and transitions"></svg>
+        <div class="sm-events" id="smEvents"></div>
+        <div class="explain" id="smExplain" aria-live="polite"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="reference" style="background:var(--surface-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Reference</span>
+    <h2 class="reveal">Every error has a code,<br><span class="muted">a cause and a next step.</span></h2>
+    <label class="sr" for="errSearch">Filter error codes</label>
+    <input class="field reveal" id="errSearch" placeholder="Filter: code, word… e.g. DCC, TLS, 433, index" autocomplete="off">
+    <div class="table-wrap reveal"><table><thead><tr><th>Code</th><th>What happened</th><th>Why</th><th>What to do</th></tr></thead><tbody id="errBody"></tbody></table></div>
+    <h3 class="reveal" style="margin-top:56px;font-size:28px">IRC lessons from the app</h3>
+    <div class="learn-grid" id="learnGrid"></div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <span class="eyebrow reveal">Download</span>
+    <h2 class="reveal">Get VELA <span class="grad-text">v0.2.2</span></h2>
+    <p class="lede reveal">Check the SHA3-256 checksum before you run anything. The verifier below works offline: your file never leaves your computer.</p>
+    <div class="dl-grid">
+      <article class="card dl reveal glow"><i class="cross c1"></i><i class="cross c4"></i>
+        <h3>Windows 10/11 x64</h3>
+        <div class="meta"><span class="chip">39.9 MB</span><span class="chip">Portable ZIP</span><span class="chip">PyInstaller onedir</span></div>
+        <div class="hash"><span class="muted">SHA3-256</span><br><span id="hashWin">d7b44173058f6a00ac8f23a77a4cbc59298048a15dcebac21b8913b87445109b</span></div>
+        <div class="row"><a class="btn primary" href="downloads/VELA-0.2.2-windows-x64.zip" download>Download ZIP</a><button class="btn" data-copy-text="d7b44173058f6a00ac8f23a77a4cbc59298048a15dcebac21b8913b87445109b">Copy hash</button></div>
+        <p class="muted" style="font-size:14.5px">The executable is not code-signed: Windows SmartScreen may ask for confirmation (“More info” → “Run anyway”).</p>
+      </article>
+      <article class="card dl reveal glow" style="--d:.08s"><i class="cross c2"></i><i class="cross c3"></i>
+        <h3>Android 10+</h3>
+        <div class="meta"><span class="chip">52.0 MB</span><span class="chip">APK</span><span class="chip">Self-signed</span></div>
+        <div class="hash"><span class="muted">SHA3-256</span><br><span id="hashApk">977736cc708730a7977f4f0fe37692d9feb29980abb604a2a67fc142cb97a8eb</span></div>
+        <div class="row"><a class="btn primary" href="downloads/VELA-0.2.2-android.apk" download>Download APK</a><button class="btn" data-copy-text="977736cc708730a7977f4f0fe37692d9feb29980abb604a2a67fc142cb97a8eb">Copy hash</button></div>
+        <p class="muted" style="font-size:14.5px">Signed with a self-generated key (certificate SHA-256 <code style="word-break:break-all">4cc502c68c33e2a75dd24e983475dd9456623c87ac80862bff85cb81e1b5eb06</code>). Updates install over it only if signed with the same key.</p>
+      </article>
+    </div>
+    <div class="drop reveal" id="drop" tabindex="0" role="button" aria-label="Choose a downloaded file to verify its SHA3-256">
+      <input type="file" id="fileIn">
+      <h3>Verify a download</h3>
+      <p class="muted">Drop the ZIP or APK here, or press Enter to choose it. SHA3-256 is computed in your browser.</p>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="hash-out" id="hashOut" aria-live="polite"></div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <h3>Or from a terminal</h3>
+      <pre class="code" id="cliCode"><button class="copy" data-copy="cliCode">Copy</button><span class="c"># any OS with Python 3.6+</span>
+python -c "import hashlib,sys;print(hashlib.sha3_256(open(sys.argv[1],'rb').read()).hexdigest())" VELA-0.2.2-android.apk
+<span class="c"># OpenSSL 1.1.1+</span>
+openssl dgst -sha3-256 VELA-0.2.2-windows-x64.zip
+<span class="c"># all files at once (Linux/macOS, GNU coreutils 9+ or with openssl):</span>
+sha3sum -a 256 -c SHA3-256SUMS.txt</pre>
+    </div>
+  </div>
+</section>
+
+<section id="limits" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Honest limits</span>
+    <h2 class="reveal">What VELA does not do (yet).</h2>
+    <div class="limits">
+      <div class="limit reveal"><b>PW Search Engine is a third-party service.</b> VELA uses the plain-text interface its own mIRC add-on uses; it is not documented for other apps, so it can change or stop answering at any time (VELA then shows the results already saved). Its networks accept only unencrypted IRC on port 6667.</div>
+      <div class="limit reveal"><b>xdcc.eu gave no explicit permission.</b> It publishes no API and no terms for apps (checked 2026-12-17). VELA reads its public search page as text, never runs its scripts, analytics or ads, and keeps it off until you consent and declare you are entitled to use it. A change of the page stops the provider with an “unreadable answer” message.</div>
+      <div class="limit reveal"><b>Tested against local fake servers.</b> Transfers, resume, LIST and the global index were verified end-to-end with a local IRC/XDCC test server and emulator; the PW live search and a real transfer were also checked on Windows against a real network. Results on every real network may vary.</div>
+      <div class="limit reveal"><b>Unsigned Windows build, self-signed APK.</b> Expect SmartScreen and “unknown apps” prompts.</div>
+      <div class="limit reveal"><b>No installer on Windows.</b> Portable folder only.</div>
+      <div class="limit reveal"><b>No built-in media player.</b> “Open” uses the system app; downloaded files are never executed.</div>
+      <div class="limit reveal"><b>Your responsibility.</b> Only download content you are entitled to and follow the rules of each IRC network.</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">FAQ</span>
+    <h2 class="reveal">Questions, answered.</h2>
+    <div class="faq">
+      <details class="acc reveal"><summary>Which mode is used by default?</summary><div class="body"><b>My sources</b>, applied automatically. You can switch with the selector on the Search page (Ctrl+M on Windows) or in Settings → Search mode. The global index asks for your consent the first time.</div></details>
+      <details class="acc reveal"><summary>Where do the global results come from?</summary><div class="body">From PW Search Engine (and xdcc.eu, if you turned it on), queried live after a pause in typing in Global index mode, plus any endpoint or snapshot you add. Each result shows where it comes from. VELA connects to the result's network only when you tap Download, joins the channel and asks the bot.</div></details>
+      <details class="acc reveal"><summary>Why does VELA send LIST after connecting?</summary><div class="body">To fill the Channel directory like classic IRC clients do. It happens at most once every 24 hours per network and can be turned off in Settings → Search mode → “Load channel list after connecting”. You can also load it manually.</div></details>
+      <details class="acc reveal"><summary>A download says “blocked”. What now?</summary><div class="body">The offer pointed to a local or reserved address. If you are testing your own server on your LAN, enable “Allow local DCC hosts” in Settings; otherwise leave it off.</div></details>
+      <details class="acc reveal"><summary>Does VELA collect any data?</summary><div class="body">No. There are no ads, analytics, telemetry or third-party crash reporting. Logs stay on your device and are exported only if you choose to.</div></details>
+      <details class="acc reveal"><summary>Can I add my own global index?</summary><div class="body">Yes: publish a manifest and data files in the VELA Global Index v1 format and add the manifest URL in Settings → Search → Add endpoint, confirming you have the right to use it. Or import a snapshot file.</div></details>
+      <details class="acc reveal"><summary>Where are my files?</summary><div class="body">Android: the folder you pick with the system picker (Storage Access Framework). Windows: your Downloads\VELA folder or the folder chosen in Settings. Partial files stay in the app's private area until verified.</div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" style="padding-left:0"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1c1917"/><path d="M31 10 L31 44 L14 44 Z" fill="#14b8a6"/><path d="M34 14 L34 44 L50 44 Z" fill="#ec4899"/><path d="M12 48 H52 L47 54 H17 Z" fill="#f5f5f4"/></svg><span>VELA — XDCC Downloader</span></a>
+        <p class="muted" style="max-width:520px">Copyright 2026 michele-tn. Licensed under the Apache License 2.0 (see <a href="LICENSE">LICENSE</a> and <a href="NOTICE">NOTICE</a>). Third-party components keep their own licenses.</p>
+        <p class="muted" style="max-width:520px"><b>No ads. No trackers.</b> This page makes no external requests.</p>
+      </div>
+      <div><b>Guide</b><ul><li><a href="#start">Quick start</a></li><li><a href="#modes">Search modes</a></li><li><a href="#security">Security</a></li><li><a href="#reference">Error codes</a></li></ul></div>
+      <div><b>Files</b><ul><li><a href="downloads/VELA-0.2.2-windows-x64.zip">Windows ZIP</a></li><li><a href="downloads/VELA-0.2.2-android.apk">Android APK</a></li><li><a href="SHA3-256SUMS.txt">SHA3-256SUMS.txt</a></li></ul></div>
+    </div>
+    <div class="big-word" aria-hidden="true">VELA</div>
+    <p class="muted" style="font-size:14px">Build 2026-12-17 · Only download content you are entitled to and follow the rules of the IRC network.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/sha3.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

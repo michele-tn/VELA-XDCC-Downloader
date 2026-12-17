@@ -1,0 +1,246 @@
+{
+  "$comment": "Single source of the VELA design tokens (palette). Generate Color.kt and QSS with tools/gen_tokens.py; do not edit the generated files by hand. v2 (2026-12-15): Material 3 tonal roles surfaceContainer*/inverse* in the same indigo range, because the Material defaults introduced off-palette greys on cards and bars.",
+  "version": 2,
+  "color": {
+    "dark": {
+      "primary": "#00E5FF",
+      "onPrimary": "#00363D",
+      "primaryContainer": "#004F5C",
+      "onPrimaryContainer": "#A8F2FF",
+      "secondary": "#FF4DCE",
+      "onSecondary": "#4A0033",
+      "secondaryContainer": "#6B0049",
+      "onSecondaryContainer": "#FFD7F1",
+      "tertiary": "#B6FF3C",
+      "onTertiary": "#1E3300",
+      "error": "#FF5252",
+      "onError": "#4A0000",
+      "errorContainer": "#6E1111",
+      "onErrorContainer": "#FFDAD6",
+      "warning": "#FFB300",
+      "onWarning": "#3D2A00",
+      "background": "#0B0F1E",
+      "onBackground": "#E6E9F5",
+      "surface": "#12172B",
+      "onSurface": "#E6E9F5",
+      "surfaceVariant": "#1E2542",
+      "onSurfaceVariant": "#B9C0DB",
+      "outline": "#626DA0",
+      "outlineVariant": "#262E52",
+      "surfaceDim": "#0B0F1E",
+      "surfaceBright": "#262E52",
+      "surfaceContainerLowest": "#080B17",
+      "surfaceContainerLow": "#10152A",
+      "surfaceContainer": "#151B33",
+      "surfaceContainerHigh": "#1A2140",
+      "surfaceContainerHighest": "#1E2542",
+      "inverseSurface": "#E6E9F5",
+      "inverseOnSurface": "#12172B",
+      "inversePrimary": "#006978",
+      "scrim": "#000000"
+    },
+    "light": {
+      "primary": "#006978",
+      "onPrimary": "#FFFFFF",
+      "primaryContainer": "#A8F2FF",
+      "onPrimaryContainer": "#00363D",
+      "secondary": "#B0007A",
+      "onSecondary": "#FFFFFF",
+      "secondaryContainer": "#FFD7F1",
+      "onSecondaryContainer": "#4A0033",
+      "tertiary": "#4C7A00",
+      "onTertiary": "#FFFFFF",
+      "error": "#BA1A1A",
+      "onError": "#FFFFFF",
+      "errorContainer": "#FFDAD6",
+      "onErrorContainer": "#410002",
+      "warning": "#8A5A00",
+      "onWarning": "#FFFFFF",
+      "background": "#F4F6FF",
+      "onBackground": "#12172B",
+      "surface": "#FFFFFF",
+      "onSurface": "#12172B",
+      "surfaceVariant": "#E1E5F7",
+      "onSurfaceVariant": "#444B6B",
+      "outline": "#767EA6",
+      "outlineVariant": "#C5CAE0",
+      "surfaceDim": "#DCE0F0",
+      "surfaceBright": "#FFFFFF",
+      "surfaceContainerLowest": "#FFFFFF",
+      "surfaceContainerLow": "#F7F8FF",
+      "surfaceContainer": "#EEF1FC",
+      "surfaceContainerHigh": "#E8EBF9",
+      "surfaceContainerHighest": "#E1E5F7",
+      "inverseSurface": "#2A3150",
+      "inverseOnSurface": "#EEF1FC",
+      "inversePrimary": "#00E5FF",
+      "scrim": "#000000"
+    }
+  },
+  "contrast_pairs": {
+    "$comment": "Pairs verified by tools/contrast_check.py. text = normal text (>=4.5:1), large = icons/large elements (>=3:1), gradient_text = [text, start, end]: text (>=4.5:1) sampled at 101 points of the linear sRGB gradient.",
+    "text": [
+      [
+        "onPrimary",
+        "primary"
+      ],
+      [
+        "onPrimaryContainer",
+        "primaryContainer"
+      ],
+      [
+        "onSecondary",
+        "secondary"
+      ],
+      [
+        "onSecondaryContainer",
+        "secondaryContainer"
+      ],
+      [
+        "onTertiary",
+        "tertiary"
+      ],
+      [
+        "onError",
+        "error"
+      ],
+      [
+        "onErrorContainer",
+        "errorContainer"
+      ],
+      [
+        "onWarning",
+        "warning"
+      ],
+      [
+        "onBackground",
+        "background"
+      ],
+      [
+        "onSurface",
+        "surface"
+      ],
+      [
+        "onSurfaceVariant",
+        "surface"
+      ],
+      [
+        "onSurfaceVariant",
+        "surfaceVariant"
+      ],
+      [
+        "primary",
+        "surface"
+      ],
+      [
+        "secondary",
+        "surface"
+      ],
+      [
+        "error",
+        "surface"
+      ],
+      [
+        "warning",
+        "surface"
+      ],
+      [
+        "tertiary",
+        "surface"
+      ],
+      [
+        "onSurface",
+        "surfaceContainer"
+      ],
+      [
+        "onSurface",
+        "surfaceContainerHigh"
+      ],
+      [
+        "onSurface",
+        "surfaceContainerHighest"
+      ],
+      [
+        "onSurfaceVariant",
+        "surfaceContainerHigh"
+      ],
+      [
+        "onSurfaceVariant",
+        "surfaceContainer"
+      ],
+      [
+        "primary",
+        "surfaceContainerHigh"
+      ],
+      [
+        "inverseOnSurface",
+        "inverseSurface"
+      ],
+      [
+        "inversePrimary",
+        "inverseSurface"
+      ],
+      [
+        "onSurface",
+        "surfaceContainerLowest"
+      ],
+      [
+        "onSurfaceVariant",
+        "surfaceContainerHighest"
+      ],
+      [
+        "warning",
+        "surfaceContainerHighest"
+      ]
+    ],
+    "large": [
+      [
+        "outline",
+        "surface"
+      ],
+      [
+        "primary",
+        "background"
+      ],
+      [
+        "secondary",
+        "background"
+      ]
+    ],
+    "gradient_text": [
+      [
+        "inverseOnSurface",
+        "primary",
+        "secondary"
+      ]
+    ]
+  },
+  "shape_dp": {
+    "card": 20,
+    "sheet": 20,
+    "chip": 12,
+    "button": 16,
+    "field": 16,
+    "badge": 8
+  },
+  "spacing_dp": {
+    "grid": 4,
+    "screen": 16,
+    "card_padding": 16,
+    "card_gap": 12,
+    "section": 24
+  },
+  "size_dp": {
+    "touch_min": 48,
+    "primary_button_min": 56,
+    "search_field": 64,
+    "filter_bar_max": 56,
+    "progress": 8
+  },
+  "motion_ms": {
+    "screen": 300,
+    "command_panel": 350,
+    "panel_item": 150,
+    "filter_sheet": 250
+  }
+}

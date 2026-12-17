@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Justified exclusions (DECISIONS D-016). Each entry has its reason. -->
+<lint>
+    <!-- Explanation, card, error, state and option texts are resolved by name from ui/Texts.kt
+         (core-irc templateId): lint does not see the usage. Coverage is guaranteed by ExplainerResourcesTest. -->
+    <issue id="UnusedResources">
+        <ignore regexp="R\.string\.(explain|learn|err|conn_state|field|lang|theme|dl_state|verify_task)_" />
+    </issue>
+    <!-- IP address ranges ("172.16-31.x"): the hyphen is technical text, not typographic. -->
+    <issue id="TypographyDashes">
+        <ignore path="src/main/res/values/strings.xml" />
+        <ignore path="src/main/res/values-it/strings.xml" />
+    </issue>
+    <!-- M6: "%1$d channels on %2$d networks" has two independent counts, not expressible with a single
+         Android plurals; the numbers are always shown. The other M6 texts with a count are plurals. -->
+    <issue id="PluralsCandidate">
+        <ignore regexp="followed by words \(&quot;channels&quot;\)" />
+    </issue>
+    <!-- allowBackup=false: no backup on any version; fullBackupContent would be irrelevant. -->
+    <issue id="DataExtractionRules" severity="ignore" />
+</lint>

@@ -1,0 +1,144 @@
+{
+  "note": "Answers in the line format of the PW Search Engine service (network~host~#channel~bot~pack~size~name; nets: network~host; chans: network~#channel), as observed with one live request on 2026-12-16. Network, host, bot and file names here are fictional; the invalid lines test the validation (D-051). The service matches q as one literal substring (checked 2026-12-16: 'the+matrix' 4 lines, 'the.matrix' 110, 'matrix' 500), so VELA sends only the longest word.",
+  "nets": {
+    "body": "NetAlpha~irc.alpha.example\r\nNetBeta~irc.beta.example\r\nbad line without separator\r\nNetGamma~not a host\r\nNetLocal~localhost",
+    "expected": {
+      "NetAlpha": "irc.alpha.example",
+      "NetBeta": "irc.beta.example"
+    }
+  },
+  "chans": {
+    "body": "NetAlpha~#films\r\nNetAlpha~#music\r\nNetBeta~#soft\r\nNetBeta~nochannel\r\nNetBeta~#has space",
+    "expected": {
+      "netalpha": [
+        "#films",
+        "#music"
+      ],
+      "netbeta": [
+        "#soft"
+      ]
+    }
+  },
+  "find": {
+    "body": "NetAlpha~irc.alpha.example~#films~AB|FILM|01~157~757M~Some.Documentary.2024.1080p.mkv\r\nNetBeta~irc.beta.example~#soft~SW|LINUX|05~5~5.8G~ubuntu-25.04-desktop-amd64.iso\r\nNetBeta~irc.beta.example~#soft~SW|LINUX|05~6~3.0M~name~with~tilde.zip\r\nNetBeta~irc.beta.example~#soft~SW|LINUX|05~0~1G~zero.pack.iso\r\nNetBeta~irc.beta.example~#soft~SW LINUX~7~1G~space.in.bot.iso\r\nNetBeta~irc.beta.example~soft~SW|LINUX|05~8~1G~no.hash.channel.iso\r\nNetDelta~irc.delta.example~#new~NB|01~12~800K~unknown.size.unit.txt\r\nNetBeta~irc.beta.example~#soft~SW|LINUX|05~9~??~size.unreadable.iso\r\ntoo~few~fields",
+    "expected": [
+      {
+        "network": "NetAlpha",
+        "host": "irc.alpha.example",
+        "channel": "#films",
+        "bot": "AB|FILM|01",
+        "pack": 157,
+        "size": 793772032,
+        "name": "Some.Documentary.2024.1080p.mkv"
+      },
+      {
+        "network": "NetBeta",
+        "host": "irc.beta.example",
+        "channel": "#soft",
+        "bot": "SW|LINUX|05",
+        "pack": 5,
+        "size": 6227702579,
+        "name": "ubuntu-25.04-desktop-amd64.iso"
+      },
+      {
+        "network": "NetBeta",
+        "host": "irc.beta.example",
+        "channel": "#soft",
+        "bot": "SW|LINUX|05",
+        "pack": 6,
+        "size": 3145728,
+        "name": "name~with~tilde.zip"
+      },
+      {
+        "network": "NetDelta",
+        "host": "irc.delta.example",
+        "channel": "#new",
+        "bot": "NB|01",
+        "pack": 12,
+        "size": 819200,
+        "name": "unknown.size.unit.txt"
+      },
+      {
+        "network": "NetBeta",
+        "host": "irc.beta.example",
+        "channel": "#soft",
+        "bot": "SW|LINUX|05",
+        "pack": 9,
+        "size": null,
+        "name": "size.unreadable.iso"
+      }
+    ]
+  },
+  "sizes": [
+    [
+      "757M",
+      793772032
+    ],
+    [
+      "5.8G",
+      6227702579
+    ],
+    [
+      "3.0M",
+      3145728
+    ],
+    [
+      "800K",
+      819200
+    ],
+    [
+      "1.5GiB",
+      1610612736
+    ],
+    [
+      "2T",
+      2199023255552
+    ],
+    [
+      "123",
+      123
+    ],
+    [
+      "0,5G",
+      536870912
+    ],
+    [
+      "??",
+      null
+    ],
+    [
+      "",
+      null
+    ]
+  ],
+  "queries": [
+    [
+      "ubuntu desktop",
+      "desktop"
+    ],
+    [
+      "\"exact phrase\" -excluded pre*",
+      "phrase"
+    ],
+    [
+      "a",
+      null
+    ],
+    [
+      "  -only  ",
+      null
+    ],
+    [
+      "the matrix 1999",
+      "matrix"
+    ],
+    [
+      "a b cd",
+      "cd"
+    ],
+    [
+      "Ünïcode test",
+      "%C3%9Cn%C3%AFcode"
+    ]
+  ]
+}

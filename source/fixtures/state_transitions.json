@@ -1,0 +1,734 @@
+{
+ "area": "state_transitions",
+ "version": 1,
+ "format": "input = {state, event, context{hasChannel=true, hasPart=false, attempts=0, maxAttempts=3}}. expected.state = new state, or null if the event is ignored; actions = actions in order.",
+ "cases": [
+  {
+   "id": "ql-slot",
+   "input": {
+    "state": "QUEUED_LOCAL",
+    "event": "SLOT_AVAILABLE",
+    "context": {}
+   },
+   "expected": {
+    "state": "CONNECTING",
+    "actions": [
+     "OPEN_CONNECTION"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "ql-cancel",
+   "input": {
+    "state": "QUEUED_LOCAL",
+    "event": "USER_CANCEL",
+    "context": {}
+   },
+   "expected": {
+    "state": "CANCELLED",
+    "actions": [
+     "REMOVE_FROM_QUEUE"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "conn-registered",
+   "input": {
+    "state": "CONNECTING",
+    "event": "REGISTERED",
+    "context": {}
+   },
+   "expected": {
+    "state": "JOINING",
+    "actions": [
+     "SEND_JOIN"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "conn-registered-nochannel",
+   "input": {
+    "state": "CONNECTING",
+    "event": "REGISTERED",
+    "context": {
+     "hasChannel": false
+    }
+   },
+   "expected": {
+    "state": "REQUEST_SENT",
+    "actions": [
+     "SEND_REQUEST"
+    ]
+   },
+   "note": "D-003/7"
+  },
+  {
+   "id": "conn-error",
+   "input": {
+    "state": "CONNECTING",
+    "event": "NETWORK_ERROR",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_RETRYABLE",
+    "actions": [
+     "SCHEDULE_RETRY"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "join-ok",
+   "input": {
+    "state": "JOINING",
+    "event": "JOIN_CONFIRMED",
+    "context": {}
+   },
+   "expected": {
+    "state": "REQUEST_SENT",
+    "actions": [
+     "SEND_REQUEST"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "join-channel-error",
+   "input": {
+    "state": "JOINING",
+    "event": "CHANNEL_ERROR",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_FINAL",
+    "actions": [
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "req-queue",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "QUEUE_NOTICE",
+    "context": {}
+   },
+   "expected": {
+    "state": "QUEUED_BOT",
+    "actions": [
+     "SAVE_QUEUE_POSITION"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "req-offer",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "OFFER_RECEIVED",
+    "context": {}
+   },
+   "expected": {
+    "state": "OFFER_RECEIVED",
+    "actions": [
+     "VALIDATE_OFFER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "req-invalid",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "INVALID_PACK_NOTICE",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_FINAL",
+    "actions": [
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "req-timeout",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "OFFER_TIMEOUT",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_RETRYABLE",
+    "actions": [
+     "SCHEDULE_RETRY"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "qb-offer",
+   "input": {
+    "state": "QUEUED_BOT",
+    "event": "OFFER_RECEIVED",
+    "context": {}
+   },
+   "expected": {
+    "state": "OFFER_RECEIVED",
+    "actions": [
+     "VALIDATE_OFFER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "qb-position",
+   "input": {
+    "state": "QUEUED_BOT",
+    "event": "QUEUE_NOTICE",
+    "context": {}
+   },
+   "expected": {
+    "state": "QUEUED_BOT",
+    "actions": [
+     "SAVE_QUEUE_POSITION"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "qb-disconnect",
+   "input": {
+    "state": "QUEUED_BOT",
+    "event": "DISCONNECTED",
+    "context": {}
+   },
+   "expected": {
+    "state": "WAITING_RESUME",
+    "actions": [
+     "WARN_QUEUE_POSITION_LOST"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "offer-ok",
+   "input": {
+    "state": "OFFER_RECEIVED",
+    "event": "VALIDATION_OK",
+    "context": {}
+   },
+   "expected": {
+    "state": "TRANSFERRING",
+    "actions": [
+     "OPEN_TRANSFER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "offer-bad",
+   "input": {
+    "state": "OFFER_RECEIVED",
+    "event": "VALIDATION_FAILED",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_FINAL",
+    "actions": [
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "tx-complete",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "TRANSFER_COMPLETE",
+    "context": {}
+   },
+   "expected": {
+    "state": "COMPLETED",
+    "actions": [
+     "VERIFY_AND_PUBLISH",
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "tx-pause",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "USER_PAUSE",
+    "context": {}
+   },
+   "expected": {
+    "state": "PAUSED_USER",
+    "actions": [
+     "CLOSE_TRANSFER_KEEP_PART"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "tx-netlost",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "NETWORK_LOST",
+    "context": {}
+   },
+   "expected": {
+    "state": "PAUSED_NETWORK",
+    "actions": [
+     "CLOSE_TRANSFER_KEEP_PART",
+     "SCHEDULE_RETRY"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "tx-diskfull",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "DISK_FULL",
+    "context": {}
+   },
+   "expected": {
+    "state": "PAUSED_USER",
+    "actions": [
+     "CLOSE_TRANSFER_KEEP_PART",
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "tx-cancel",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "USER_CANCEL",
+    "context": {}
+   },
+   "expected": {
+    "state": "CANCELLED",
+    "actions": [
+     "CLOSE_TRANSFER_KEEP_PART",
+     "ASK_DELETE_PART"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "pu-resume",
+   "input": {
+    "state": "PAUSED_USER",
+    "event": "USER_RESUME",
+    "context": {}
+   },
+   "expected": {
+    "state": "WAITING_RESUME",
+    "actions": [
+     "SEND_REQUEST"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "pn-netback",
+   "input": {
+    "state": "PAUSED_NETWORK",
+    "event": "NETWORK_BACK",
+    "context": {}
+   },
+   "expected": {
+    "state": "WAITING_RESUME",
+    "actions": [
+     "SEND_REQUEST"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "wr-accept",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "RESUME_ACCEPTED",
+    "context": {}
+   },
+   "expected": {
+    "state": "TRANSFERRING",
+    "actions": [
+     "OPEN_TRANSFER"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "wr-reject",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "RESUME_REJECTED",
+    "context": {}
+   },
+   "expected": {
+    "state": "FAILED_RETRYABLE",
+    "actions": [
+     "ASK_RESTART_OR_CANCEL"
+    ]
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "wr-offer-part",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "OFFER_RECEIVED",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "WAITING_RESUME",
+    "actions": [
+     "SEND_RESUME"
+    ]
+   },
+   "note": "D-003/8"
+  },
+  {
+   "id": "wr-offer-nopart",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "OFFER_RECEIVED",
+    "context": {
+     "hasPart": false
+    }
+   },
+   "expected": {
+    "state": "OFFER_RECEIVED",
+    "actions": [
+     "VALIDATE_OFFER"
+    ]
+   },
+   "note": "D-003/8 (resume without .part: new offer from zero)"
+  },
+  {
+   "id": "wr-queue",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "QUEUE_NOTICE",
+    "context": {}
+   },
+   "expected": {
+    "state": "QUEUED_BOT",
+    "actions": [
+     "SAVE_QUEUE_POSITION"
+    ]
+   },
+   "note": "D-003/8"
+  },
+  {
+   "id": "fr-retry",
+   "input": {
+    "state": "FAILED_RETRYABLE",
+    "event": "RETRY",
+    "context": {
+     "attempts": 1,
+     "maxAttempts": 3
+    }
+   },
+   "expected": {
+    "state": "QUEUED_LOCAL",
+    "actions": []
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "fr-retry-exhausted",
+   "input": {
+    "state": "FAILED_RETRYABLE",
+    "event": "RETRY",
+    "context": {
+     "attempts": 3,
+     "maxAttempts": 3
+    }
+   },
+   "expected": {
+    "state": "FAILED_FINAL",
+    "actions": [
+     "NOTIFY_USER"
+    ]
+   },
+   "note": "CONTRACTS §1 at most 3 attempts"
+  },
+  {
+   "id": "kill-transferring",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "PROCESS_RESTARTED",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "PAUSED_NETWORK",
+    "actions": []
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "kill-request_sent",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "PROCESS_RESTARTED",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "PAUSED_NETWORK",
+    "actions": []
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "kill-queued_bot",
+   "input": {
+    "state": "QUEUED_BOT",
+    "event": "PROCESS_RESTARTED",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "PAUSED_NETWORK",
+    "actions": []
+   },
+   "note": "CONTRACTS §1"
+  },
+  {
+   "id": "kill-connecting",
+   "input": {
+    "state": "CONNECTING",
+    "event": "PROCESS_RESTARTED",
+    "context": {}
+   },
+   "expected": {
+    "state": "QUEUED_LOCAL",
+    "actions": []
+   },
+   "note": "D-003/10"
+  },
+  {
+   "id": "kill-joining",
+   "input": {
+    "state": "JOINING",
+    "event": "PROCESS_RESTARTED",
+    "context": {}
+   },
+   "expected": {
+    "state": "QUEUED_LOCAL",
+    "actions": []
+   },
+   "note": "D-003/10"
+  },
+  {
+   "id": "kill-offer-part",
+   "input": {
+    "state": "OFFER_RECEIVED",
+    "event": "PROCESS_RESTARTED",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "PAUSED_NETWORK",
+    "actions": []
+   },
+   "note": "D-003/10"
+  },
+  {
+   "id": "kill-wr-nopart",
+   "input": {
+    "state": "WAITING_RESUME",
+    "event": "PROCESS_RESTARTED",
+    "context": {
+     "hasPart": false
+    }
+   },
+   "expected": {
+    "state": "QUEUED_LOCAL",
+    "actions": []
+   },
+   "note": "D-003/10"
+  },
+  {
+   "id": "req-cancel-nopart",
+   "input": {
+    "state": "REQUEST_SENT",
+    "event": "USER_CANCEL",
+    "context": {
+     "hasPart": false
+    }
+   },
+   "expected": {
+    "state": "CANCELLED",
+    "actions": []
+   },
+   "note": "D-017"
+  },
+  {
+   "id": "pn-cancel-part",
+   "input": {
+    "state": "PAUSED_NETWORK",
+    "event": "USER_CANCEL",
+    "context": {
+     "hasPart": true
+    }
+   },
+   "expected": {
+    "state": "CANCELLED",
+    "actions": [
+     "ASK_DELETE_PART"
+    ]
+   },
+   "note": "D-017"
+  },
+  {
+   "id": "illegal-0-queued_local-transfer_complete",
+   "input": {
+    "state": "QUEUED_LOCAL",
+    "event": "TRANSFER_COMPLETE",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-1-completed-user_resume",
+   "input": {
+    "state": "COMPLETED",
+    "event": "USER_RESUME",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-2-cancelled-slot_available",
+   "input": {
+    "state": "CANCELLED",
+    "event": "SLOT_AVAILABLE",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-3-failed_final-retry",
+   "input": {
+    "state": "FAILED_FINAL",
+    "event": "RETRY",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-4-transferring-join_confirmed",
+   "input": {
+    "state": "TRANSFERRING",
+    "event": "JOIN_CONFIRMED",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-5-joining-offer_received",
+   "input": {
+    "state": "JOINING",
+    "event": "OFFER_RECEIVED",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-6-offer_received-transfer_complete",
+   "input": {
+    "state": "OFFER_RECEIVED",
+    "event": "TRANSFER_COMPLETE",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-7-paused_user-resume_accepted",
+   "input": {
+    "state": "PAUSED_USER",
+    "event": "RESUME_ACCEPTED",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-8-completed-process_restarted",
+   "input": {
+    "state": "COMPLETED",
+    "event": "PROCESS_RESTARTED",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  },
+  {
+   "id": "illegal-9-queued_local-process_restarted",
+   "input": {
+    "state": "QUEUED_LOCAL",
+    "event": "PROCESS_RESTARTED",
+    "context": {}
+   },
+   "expected": {
+    "state": null,
+    "actions": []
+   },
+   "note": "CONTRACTS §1: unexpected events ignored"
+  }
+ ]
+}

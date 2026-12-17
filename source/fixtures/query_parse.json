@@ -1,0 +1,297 @@
+{
+ "area": "query_parse",
+ "version": 1,
+ "format": "input.query = typed text. expected.include/exclude = terms {lowercase text, phrase, prefix}; match = FTS4 expression for the included terms (empty if none).",
+ "cases": [
+  {
+   "id": "words-and",
+   "input": {
+    "query": "Example Show"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "example",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "show",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"example\" \"show\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "phrase",
+   "input": {
+    "query": "\"some movie\" 1080p"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "some movie",
+      "phrase": true,
+      "prefix": false
+     },
+     {
+      "text": "1080p",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"some movie\" \"1080p\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "exclude",
+   "input": {
+    "query": "show -cam"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "show",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [
+     {
+      "text": "cam",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "match": "\"show\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "exclude-phrase",
+   "input": {
+    "query": "show -\"bad rip\""
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "show",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [
+     {
+      "text": "bad rip",
+      "phrase": true,
+      "prefix": false
+     }
+    ],
+    "match": "\"show\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "prefix",
+   "input": {
+    "query": "docu*"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "docu",
+      "phrase": false,
+      "prefix": true
+     }
+    ],
+    "exclude": [],
+    "match": "\"docu*\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "dots-split",
+   "input": {
+    "query": "Some.Movie.2019"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "some",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "movie",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "2019",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"some\" \"movie\" \"2019\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "fts-injection",
+   "input": {
+    "query": "a\" OR 1=1 NEAR(x) *"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "a",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "or",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "1",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "near",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "x",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"a\" \"or\" \"1\" \"near\" \"x\""
+   },
+   "note": "FTS/SQL syntax typed by the user is neutralised: only words remain"
+  },
+  {
+   "id": "unclosed-quote",
+   "input": {
+    "query": "\"open phrase"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "open phrase",
+      "phrase": true,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"open phrase\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "dash-alone",
+   "input": {
+    "query": "a - b"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "a",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "b",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"a\" \"b\""
+   },
+   "note": "A lone dash is not an exclusion"
+  },
+  {
+   "id": "unicode",
+   "input": {
+    "query": "Città perché"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "città",
+      "phrase": false,
+      "prefix": false
+     },
+     {
+      "text": "perché",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"città\" \"perché\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "duplicates",
+   "input": {
+    "query": "x x X"
+   },
+   "expected": {
+    "include": [
+     {
+      "text": "x",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "exclude": [],
+    "match": "\"x\""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "empty",
+   "input": {
+    "query": "   "
+   },
+   "expected": {
+    "include": [],
+    "exclude": [],
+    "match": ""
+   },
+   "note": "CONTRACTS §7, user grammar"
+  },
+  {
+   "id": "only-exclude",
+   "input": {
+    "query": "-cam"
+   },
+   "expected": {
+    "include": [],
+    "exclude": [
+     {
+      "text": "cam",
+      "phrase": false,
+      "prefix": false
+     }
+    ],
+    "match": ""
+   },
+   "note": "Exclusions only: empty query (no results without terms)"
+  }
+ ]
+}
